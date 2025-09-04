@@ -1,0 +1,735 @@
+/* General Styling */
+:root {
+    --primary-color: #2196F3; /* A vibrant blue */
+    --secondary-color: #0d47a1; /* Darker blue */
+    --accent-color: #4CAF50; /* Green for accents/success */
+    --dark-text: #333;
+    --light-text: #f4f4f4;
+    --bg-light: #e0f2f7; /* Light blue background for sections */
+    --bg-dark: #263238; /* Dark grey for footer/contact */
+    --card-bg: #ffffff;
+    --border-color: #bbdefb; /* Lighter blue for borders */
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    line-height: 1.7;
+    margin: 0;
+    padding: 0;
+    color: var(--dark-text);
+    /* NOUVEAU: Couleur de fond gris */
+    background-color: #e0e0e0; /* Gris clair */
+    /* NOUVEAU: Logo de l'association comme image de fond */
+    background-image: url('image_20ce66.png'); /* Utilisez le nom de votre fichier logo ici */
+    background-size: cover; /* Couvre toute la page */
+    background-repeat: no-repeat; /* Ne pas répéter l'image */
+    background-position: center center; /* Centre l'image */
+    background-attachment: fixed; /* Maintient l'image fixe lors du défilement */
+    scroll-behavior: smooth;
+    overflow-x: hidden; /* Empêche le défilement horizontal dû au défilement */
+}
+
+/* S'assurer que les sections ont des arrière-plans solides pour être lisibles sur l'image de fond du corps */
+.section-padding:not(.bg-dark) { /* Appliquer à toutes les sections non explicitement foncées */
+    background-color: var(--card-bg); /* Utilise du blanc pour la lisibilité */
+    /* Optionnel: ajoute une ombre subtile pour un effet flottant si désiré */
+    box-shadow: 0 0 15px rgba(0,0,0,0.05);
+}
+
+.bg-light { /* Remplacement pour les sections lumineuses spécifiques */
+    background-color: var(--bg-light); /* Garde le bleu clair pour celles-ci */
+}
+
+/* --- MODERN HEADER STYLING --- */
+header.modern-header {
+    background: #ffffff; /* Clean white background */
+    color: var(--dark-text); /* Dark text for contrast */
+    padding: 15px 0; /* Adjusted padding */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Lighter, more subtle shadow */
+    border-bottom: none; /* No border */
+}
+
+header.modern-header .container {
+    display: flex;
+    justify-content: flex-start; /* Tout à gauche */
+    align-items: center;
+    padding: 10px 0;
+    gap: 40px; /* Espace entre logo et menu */
+}
+
+header.modern-header .logo {
+    display: flex;
+    align-items: center;
+    margin-right: 0; /* Pas d'espace à droite */
+}
+
+header.modern-header .logo img {
+    height: 55px;
+    width: auto;
+    margin-right: 12px; /* Espace entre le logo et le texte IPECD */
+}
+
+header.modern-header h1 {
+    color: var(--secondary-color);
+    margin: 0;
+    font-size: 1.9em;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    text-align: left; /* Texte à gauche */
+}
+
+header.modern-header nav {
+    margin-left: 0; /* Supprime le décalage à droite */
+}
+
+header.modern-header nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+header.modern-header nav ul li {
+    margin-left: 30px; /* Spacing between menu items */
+}
+
+header.modern-header nav ul li a {
+    color: var(--dark-text); /* Dark text for navigation links */
+    font-weight: 600; /* Standard font weight */
+    text-transform: uppercase;
+    font-size: 0.95em;
+    transition: color 0.3s ease, transform 0.2s ease;
+    position: relative;
+    padding-bottom: 8px;
+    white-space: nowrap; /* Prevent wrapping on multiple lines */
+}
+
+header.modern-header nav ul li a:hover {
+    color: var(--primary-color); /* Vibrant blue on hover */
+    text-decoration: none;
+    transform: translateY(-2px); /* Subtle lift */
+}
+
+/* Modern Hover Effect: Underline from center */
+header.modern-header nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background-color: var(--primary-color);
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    transition: width 0.3s ease-out;
+}
+
+header.modern-header nav ul li a:hover::after,
+header.modern-header nav ul li a.active::after {
+    width: 100%;
+}
+
+/* Burger Icon for Mobile */
+.burger {
+    display: none;
+    cursor: pointer;
+}
+
+.burger div {
+    width: 28px;
+    height: 3px;
+    background-color: var(--dark-text); /* Burger lines match text color */
+    margin: 6px;
+    transition: all 0.3s ease;
+}
+
+/* Burger Animation on Toggle */
+.burger.toggle .line1 {
+    transform: rotate(-45deg) translate(-7px, 6px);
+}
+.burger.toggle .line2 {
+    opacity: 0;
+}
+.burger.toggle .line3 {
+    transform: rotate(45deg) translate(-7px, -6px);
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: url('background.jpg') no-repeat center center;
+    background-size: cover;
+    box-shadow: 0 12px 48px rgba(33,150,243,0.18);
+}
+
+.hero-overlay {
+    background: rgba(255,255,255,0.7); /* léger voile blanc pour lisibilité du texte */
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0; left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(2px);
+    box-shadow: 0 8px 32px rgba(33,150,243,0.12);
+}
+
+.hero .container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.hero h2 {
+    color: #fff;
+    font-size: 2.6em;
+    margin-bottom: 18px;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+}
+
+.hero p {
+    font-size: 1.1em;
+    margin-bottom: 28px;
+    max-width: 650px;
+    line-height: 1.6;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+}
+
+.btn-primary {
+    display: inline-block;
+    background: var(--primary-color);
+    color: #fff;
+    padding: 15px 35px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Effet 3D et shadow pour toutes les cards */
+.card-3d {
+    box-shadow: 0 8px 32px rgba(33,150,243,0.18), 0 1.5px 8px rgba(0,0,0,0.12);
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff 80%, #e3f2fd 100%);
+    transition: transform 0.3s cubic-bezier(.25,.8,.25,1), box-shadow 0.3s;
+    perspective: 800px;
+    will-change: transform, box-shadow;
+    position: relative;
+}
+.card-3d:hover {
+    transform: translateY(-12px) scale(1.03) rotateX(4deg);
+    box-shadow: 0 16px 48px rgba(33,150,243,0.28), 0 3px 16px rgba(0,0,0,0.18);
+    z-index: 2;
+}
+
+/* About Section */
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+}
+
+.about-item {
+    background-color: var(--card-bg);
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.about-item:hover {
+    transform: translateY(-5px);
+}
+
+.about-item h4 {
+    color: var(--primary-color);
+    margin-top: 0;
+}
+
+/* Objectives Section */
+.objectives-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    text-align: center;
+}
+
+.objective-card {
+    background-color: var(--card-bg);
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.objective-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Interventions Section */
+.intervention-axes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.axis-item ul {
+    list-style: none;
+    padding: 0;
+}
+
+.axis-item ul li {
+    margin-bottom: 15px;
+    position: relative;
+    padding-left: 25px;
+}
+
+.axis-item ul li:before {
+    content: "\f00c"; /* Checkmark icon */
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    color: var(--accent-color);
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+/* Projects Section */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+}
+
+.project-card {
+    background-color: var(--card-bg);
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+    text-align: center;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+}
+
+.project-card h4 {
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0;
+}
+
+.project-card h4 i {
+    font-size: 1.5em;
+    margin-right: 10px;
+}
+
+/* Results Section */
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    text-align: center;
+}
+
+.result-card {
+    background-color: var(--card-bg);
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.result-card:hover {
+    transform: translateY(-5px);
+}
+
+/* --- PARTNERSHIP LOGOS ANIMATION --- */
+.partners-list {
+    margin-top: 30px;
+    overflow: hidden; /* Hide content outside the container */
+    white-space: nowrap; /* Keep all items on one line */
+    position: relative;
+    padding: 20px 0; /* Add some vertical padding for the animation */
+}
+
+.partners-marquee-inner {
+    display: inline-block; /* Make it behave like text for animation */
+    animation: marquee 25s linear infinite; /* Animation duration and type */
+    padding-right: 50px; /* Space to prevent cut-off at loop start/end */
+}
+
+.partners-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    justify-content: center;
+    align-items: flex-start;
+    margin-top: 24px;
+}
+
+.partner-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(33,150,243,0.10);
+    padding: 18px 22px;
+    min-width: 140px;
+    transition: box-shadow 0.2s;
+    margin-bottom: 18px;
+}
+
+.partner-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.partner-item span {
+    font-size: 1em;
+    color: #222;
+    text-align: center;
+    font-weight: 600;
+    margin-top: 0;
+}
+
+.partner-item:hover {
+    box-shadow: 0 6px 24px rgba(33,150,243,0.18);
+    transform: translateY(-4px) scale(1.04);
+}
+
+.partners-carousel {
+    overflow: hidden;
+    width: 100%;
+    margin: 30px 0;
+    background: transparent;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    animation: carousel-move 15s linear infinite; /* vitesse plus rapide */
+}
+
+@keyframes carousel-move {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .partners-flex {
+        gap: 18px;
+    }
+    .partner-item {
+        min-width: 110px;
+        padding: 12px 8px;
+    }
+    .partner-item img {
+        width: 44px;
+        height: 44px;
+    }
+    .carousel-track {
+        gap: 18px;
+    }
+    .partner-item {
+        min-width: 110px;
+        padding: 12px 8px;
+    }
+    .partner-item img {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* Pause animation on hover for accessibility */
+.partners-list:hover .partners-marquee-inner {
+    animation-play-state: paused;
+}
+
+.partners-note {
+    text-align: center;
+    margin-top: 30px;
+    font-style: italic;
+    color: #666;
+}
+
+/* Team Section */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+}
+
+.team-role {
+    background-color: var(--card-bg);
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.team-role ul {
+    list-style: none;
+    padding: 0;
+}
+
+.team-role ul li {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.team-role ul li i {
+    margin-right: 10px;
+    color: var(--primary-color);
+}
+
+/* Migration Section */
+.migration-services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    text-align: center;
+}
+
+.service-item {
+    background-color: var(--card-bg);
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.service-item:hover {
+    transform: translateY(-5px);
+}
+
+.center-text {
+    text-align: center;
+}
+
+.mt-4 {
+    margin-top: 2rem;
+}
+
+/* Activities Section */
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+}
+
+.activity-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.activity-card:hover {
+    transform: translateY(-5px);
+}
+
+.activity-card .activity-img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+.activity-card h4 {
+    display: flex; /* Make h4 a flex container */
+    align-items: center; /* Align items vertically in the center */
+    justify-content: center; /* Center content horizontally */
+    padding: 15px 20px 0;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.activity-logo-icon {
+    width: 30px; /* Small size for the logo */
+    height: 30px;
+    object-fit: contain; /* Ensure the whole logo is visible */
+    margin-right: 10px;
+    border-radius: 50%; /* Optional: make it circular like some logos */
+    flex-shrink: 0; /* Prevent the logo from shrinking */
+}
+
+.activity-card p {
+    padding: 0 20px 20px;
+    margin: 0;
+}
+
+/* Contact Section */
+#contact {
+    text-align: center;
+    padding-bottom: 40px;
+}
+
+.contact-info p {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-info p i {
+    margin-right: 15px;
+    color: var(--primary-color);
+}
+
+.contact-info a {
+    color: var(--primary-color);
+}
+
+.contact-info a:hover {
+    color: var(--accent-color);
+}
+
+.social-media {
+    margin-top: 30px;
+}
+
+.social-media a {
+    color: #fff;
+    font-size: 1.8em;
+    margin: 0 15px;
+    transition: color 0.3s ease;
+}
+
+.social-media a:hover {
+    color: var(--primary-color);
+}
+
+/* Footer */
+footer {
+    background: var(--dark-text);
+    color: var(--light-text);
+    text-align: center;
+    padding: 18px 0;
+    font-size: 0.95em;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* Réduit la hauteur des sections pour un site plus compact */
+.section-padding {
+    padding: 35px 0;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 18px;
+}
+
+/* Ajuste la taille des titres pour éviter qu'ils prennent trop de place */
+h2, h3 {
+    font-size: 2.2em;
+    margin-bottom: 18px;
+}
+
+.hero h2 {
+    font-size: 2.6em;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 1.1em;
+    margin-bottom: 28px;
+    max-width: 650px;
+}
+
+/* Réduit la taille des cards et des grilles */
+.card-3d,
+.about-item,
+.objective-card,
+.axis-item,
+.project-card,
+.result-card,
+.team-role,
+.service-item,
+.activity-card {
+    padding: 18px;
+    border-radius: 12px;
+}
+
+.activity-card .activity-img {
+    height: 140px;
+}
+
+/* Réduit l'espace entre les éléments des grilles */
+.about-grid,
+.objectives-grid,
+.intervention-axes,
+.projects-grid,
+.results-grid,
+.team-grid,
+.migration-services,
+.activity-grid {
+    gap: 18px;
+}
+
+/* Footer plus compact */
+footer {
+    padding: 18px 0;
+    font-size: 0.95em;
+}
+
+/* Responsive: encore plus compact sur mobile */
+@media (max-width: 768px) {
+    .section-padding {
+        padding: 22px 0;
+    }
+    h2, h3 {
+        font-size: 1.3em;
+        margin-bottom: 12px;
+    }
+    .container {
+        padding: 0 8px;
+    }
+    .card-3d,
+    .about-item,
+    .project-card,d,
+    .result-card,
+    .team-role,rd,
+    .service-item,
+    .activity-card {
+        padding: 10px;
+        border-radius: 8px;
+    }   padding: 10px;
+    .activity-card .activity-img {
+        height: 90px;
+    }activity-card .activity-img {
+    footer {ht: 90px;
+        padding: 10px 0;
+    }ooter {
+}       padding: 10px 0;
+    }
+}
